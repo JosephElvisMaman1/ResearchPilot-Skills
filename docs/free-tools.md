@@ -17,7 +17,7 @@ Run Python scripts directly (no extra dependencies):
 
 ```bash
 # Find evidence
-python scripts/api/openalex_search.py "altitude correction hemoglobin anemia"
+python scripts/api/openalex_search.py "cognitive load theory online learning"
 
 # Validate a DOI
 python scripts/api/crossref_validate.py "10.1016/j.ijheh.2020.113629" --semantic
@@ -100,7 +100,7 @@ Parse the JSON output and show me the top 5 papers with decisions.
 
 Gemini CLI example prompt:
 ```
-Run python scripts/api/openalex_search.py "altitude hemoglobin anemia children Peru"
+Run python scripts/api/openalex_search.py "spaced repetition retention adult learners"
 Then run python scripts/api/crossref_validate.py for each DOI in the results.
 Summarize the evidence and flag any papers with risk_level high.
 ```

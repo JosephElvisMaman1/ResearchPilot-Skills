@@ -68,9 +68,9 @@ These work on any machine with Python 3.9+. No `pip install` required.
 
 ```bash
 # Run directly — no pip install needed
-python scripts/api/openalex_search.py "altitude correction hemoglobin anemia Peru"
-python scripts/api/crossref_validate.py "10.1016/j.ijheh.2020.113629" --semantic
-python scripts/api/openalex_expand.py "10.1016/j.ijheh.2020.113629" --direction both
+python scripts/api/openalex_search.py "cognitive load theory online learning outcomes"
+python scripts/api/crossref_validate.py "10.1037/0033-2909.86.2.420" --semantic
+python scripts/api/openalex_expand.py "10.1037/0033-2909.86.2.420" --direction both
 ```
 
 ### Tier 3–4 — Platform Skills (browser or account)
@@ -164,15 +164,15 @@ Every paper-bearing skill normalizes results to [`schemas/paper.schema.json`](sc
 
 ```json
 {
-  "title": "Is the prevalence of anemia in children living at high altitudes real?",
-  "authors": ["B. M. Choque-Quispe", "et al."],
-  "year": 2020,
-  "doi": "10.xxxx/xxxx",
+  "title": "Cognitive Load Theory and Instructional Design",
+  "authors": ["J. Sweller"],
+  "year": 1994,
+  "doi": "10.1037/0033-2909.86.2.420",
   "url": "https://openalex.org/W...",
   "abstract": "...",
-  "claims": ["Altitude-adjusted hemoglobin increases estimated anemia prevalence."],
-  "methods": ["observational study"],
-  "limitations": ["DOI needs verification outside Consensus snippet."],
+  "claims": ["Reducing extraneous cognitive load improves learning outcomes."],
+  "methods": ["theoretical review"],
+  "limitations": ["Empirical validation required across diverse learning contexts."],
   "citation_status": {
     "counts_available": true,
     "supporting": null,
@@ -180,7 +180,7 @@ Every paper-bearing skill normalizes results to [`schemas/paper.schema.json`](sc
     "mentioning": 42
   },
   "decision": "keep",
-  "notes": "Strong seed paper for altitude correction and anemia classification in Puno."
+  "notes": "Foundational paper for cognitive load research."
 }
 ```
 
@@ -208,7 +208,7 @@ Every paper-bearing skill normalizes results to [`schemas/paper.schema.json`](sc
 ### Codex / Gemini CLI — no accounts needed
 
 ```text
-Run: python scripts/api/openalex_search.py "simulation-based education nursing clinical decision"
+Run: python scripts/api/openalex_search.py "spaced repetition long-term retention adult learners"
 Parse the JSON. Show me the top 5 papers sorted by cited_by_count.
 For each paper with a DOI, run: python scripts/api/crossref_validate.py <DOI>
 Summarize the evidence and flag any paper with risk_level high or retracted true.
@@ -218,7 +218,7 @@ Summarize the evidence and flag any paper with risk_level high or retracted true
 
 ```text
 Use thesis-research-router with this question:
-"Does simulation-based education improve nursing students' clinical decision-making?"
+"Does spaced repetition improve long-term retention in adult learners?"
 Run the full evidence pipeline. Use API skills if platform skills are blocked.
 Show me the final evidence cards and any gaps.
 ```
@@ -227,7 +227,7 @@ Show me the final evidence cards and any gaps.
 
 ```text
 Use thesis-crossref-validate to check if this paper is safe to cite:
-DOI: 10.1016/j.ijheh.2020.113629
+DOI: 10.1037/0033-2909.86.2.420
 Also run --semantic to get the influential citation count from Semantic Scholar.
 ```
 
@@ -317,7 +317,7 @@ See [BrowserAct validation log](docs/browseract-validation-log.md) for current p
 
 ## Background
 
-Built to support thesis research on altitude correction of hemoglobin thresholds for anemia classification in high-altitude populations (Puno, Peru). The thesis question required searching across Consensus, validating citation health in Scite, expanding literature through ResearchRabbit, and drafting sections in Jenni — each in a different format. This suite normalizes that workflow into a single evidence pipeline that any AI agent can run.
+Built out of frustration with academic research workflows. Each platform returns data in a different format — moving from a Consensus search to Scite validation to ResearchRabbit expansion meant manually reformatting evidence at every step. This suite normalizes that pipeline into a shared paper schema that any AI agent can move through from search to citation to draft.
 
 ---
 
