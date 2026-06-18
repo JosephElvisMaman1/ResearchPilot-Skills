@@ -7,7 +7,7 @@ Use these generic prompts after installing the skills.
 Consensus:
 
 ```text
-Use Consensus to find evidence for my thesis question: does simulation-based education improve nursing students' clinical decision-making?
+Use Consensus to find evidence for this research question: does spaced repetition improve long-term retention in adult learners?
 ```
 
 SciSpace:
@@ -62,7 +62,7 @@ Known status from the 2026-06-17 test:
 
 | Skill | Platform | Status |
 | --- | --- | --- |
-| `thesis-consensus-search` | Consensus | Pass with public results for altitude correction, hemoglobin, anemia, Puno, Peru. |
+| `thesis-consensus-search` | Consensus | Pass with public results for a sample academic research question. |
 | `thesis-scispace-explain` | SciSpace | Site loads; paper workflow blocked by sign-up/login dialog. |
 | `thesis-scite-validate` | Scite | Partial pass; public assistant starts a cited answer, full response blocked by trial/login. |
 | `thesis-researchrabbit-expand` | ResearchRabbit | Site and app load; literature map blocked by login. |

@@ -42,7 +42,7 @@ Replace `QUERY` with URL-encoded search terms. Add `&mailto=YOUR_EMAIL` for the 
 ### Mode 2 — Python script (Codex / Gemini / any bash-capable agent)
 
 ```bash
-python scripts/api/openalex_search.py "altitude correction hemoglobin anemia"
+python scripts/api/openalex_search.py "cognitive load theory online learning"
 ```
 
 Returns JSON matching `schemas/openalex-search.schema.json`.
