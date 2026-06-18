@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thesis Consensus Search"
+  short_description: "Search Consensus for thesis evidence"
+  default_prompt: "Search Consensus for evidence about this thesis question."

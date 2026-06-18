@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thesis Research Router"
+  short_description: "Route thesis tasks across research platforms"
+  default_prompt: "Route this thesis task to the right research skill."

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "jenni-draft.schema.json",
+  "title": "JenniDraft",
+  "type": "object",
+  "required": ["platform", "section", "draft", "source_map"],
+  "properties": {
+    "platform": { "type": "string", "const": "Jenni" },
+    "section": {
+      "type": "string",
+      "enum": ["background", "literature review", "methods", "results", "discussion", "conclusion"]
+    },
+    "draft": { "type": "string", "minLength": 1 },
+    "source_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "sources", "status"],
+        "properties": {
+          "claim": { "type": "string" },
+          "sources": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["supported", "partial", "unsupported"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "revision_notes": { "type": "array", "items": { "type": "string" }, "default": [] }
+  },
+  "additionalProperties": false
+}

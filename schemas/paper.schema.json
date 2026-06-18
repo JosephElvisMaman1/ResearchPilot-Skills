@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paper.schema.json",
+  "title": "Paper",
+  "type": "object",
+  "required": ["title", "decision"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "authors": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "year": { "type": ["integer", "null"], "minimum": 1500 },
+    "doi": { "type": ["string", "null"] },
+    "url": { "type": ["string", "null"] },
+    "abstract": { "type": ["string", "null"] },
+    "claims": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "methods": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "limitations": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "citation_status": {
+      "type": "object",
+      "properties": {
+        "counts_available": { "type": "boolean", "default": true },
+        "supporting": { "type": ["integer", "null"], "minimum": 0, "default": 0 },
+        "contrasting": { "type": ["integer", "null"], "minimum": 0, "default": 0 },
+        "mentioning": { "type": ["integer", "null"], "minimum": 0, "default": 0 }
+      },
+      "additionalProperties": false
+    },
+    "decision": { "enum": ["keep", "maybe", "reject"] },
+    "notes": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

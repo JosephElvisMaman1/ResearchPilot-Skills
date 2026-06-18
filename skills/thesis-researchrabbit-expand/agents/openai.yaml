@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thesis ResearchRabbit Expand"
+  short_description: "Expand literature maps with ResearchRabbit"
+  default_prompt: "Expand these seed papers into related literature."

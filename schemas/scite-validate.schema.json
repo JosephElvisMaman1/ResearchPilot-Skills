@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scite-validate.schema.json",
+  "title": "SciteValidate",
+  "type": "object",
+  "required": ["platform", "paper", "citation_context"],
+  "properties": {
+    "platform": { "type": "string", "const": "Scite" },
+    "paper": { "$ref": "paper.schema.json" },
+    "citation_context": {
+      "type": "object",
+      "required": ["risk_level", "recommended_use"],
+      "properties": {
+        "supporting_examples": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "contrasting_examples": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "risk_level": { "enum": ["low", "moderate", "high", "unknown"] },
+        "recommended_use": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
