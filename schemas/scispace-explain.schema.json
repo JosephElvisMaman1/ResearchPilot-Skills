@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scispace-explain.schema.json",
+  "title": "SciSpaceExplain",
+  "type": "object",
+  "required": ["platform", "paper", "explanation"],
+  "properties": {
+    "platform": { "type": "string", "const": "SciSpace" },
+    "paper": { "$ref": "paper.schema.json" },
+    "explanation": {
+      "type": "object",
+      "required": ["objective"],
+      "properties": {
+        "objective": { "type": ["string", "null"] },
+        "design": { "type": ["string", "null"] },
+        "sample": { "type": ["string", "null"] },
+        "variables": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "results": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "use_in_thesis": { "type": ["string", "null"] },
+        "needs_verification": { "type": "array", "items": { "type": "string" }, "default": [] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

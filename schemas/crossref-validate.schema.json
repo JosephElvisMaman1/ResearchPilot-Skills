@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crossref-validate.schema.json",
+  "title": "CrossRefValidate",
+  "type": "object",
+  "required": ["platform", "paper", "citation_context"],
+  "properties": {
+    "platform": { "type": "string", "const": "CrossRef" },
+    "paper": { "$ref": "paper.schema.json" },
+    "crossref_metadata": {
+      "type": "object",
+      "properties": {
+        "publisher": { "type": ["string", "null"] },
+        "journal": { "type": ["string", "null"] },
+        "license": { "type": ["string", "null"] },
+        "retracted": { "type": "boolean", "default": false },
+        "influential_citations": { "type": ["integer", "null"], "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "citation_context": {
+      "type": "object",
+      "required": ["risk_level", "recommended_use"],
+      "properties": {
+        "risk_level": { "enum": ["low", "moderate", "high", "unknown"] },
+        "recommended_use": { "type": "string" },
+        "note": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

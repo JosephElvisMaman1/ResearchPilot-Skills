@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thesis Scite Validate"
+  short_description: "Validate citation context with Scite"
+  default_prompt: "Check this paper in Scite for supporting and contrasting citations."

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openalex-expand.schema.json",
+  "title": "OpenAlexExpand",
+  "type": "object",
+  "required": ["platform", "seed_papers", "related_papers"],
+  "properties": {
+    "platform": { "type": "string", "const": "OpenAlex" },
+    "seed_papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": { "type": "string" },
+          "doi": { "type": ["string", "null"] },
+          "openalex_id": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "related_papers": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "paper.schema.json" },
+          {
+            "type": "object",
+            "properties": {
+              "cited_by_count": { "type": ["integer", "null"], "minimum": 0 },
+              "relationship": {
+                "enum": ["direct_continuation", "adjacent_method", "background", "out_of_scope"]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "authors_to_watch": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "concept_clusters": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "next_searches": { "type": "array", "items": { "type": "string" }, "default": [] }
+  },
+  "additionalProperties": false
+}

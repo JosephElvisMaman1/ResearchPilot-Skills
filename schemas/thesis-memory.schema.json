@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "thesis-memory.schema.json",
+  "title": "ThesisMemory",
+  "type": "object",
+  "required": ["topic", "accepted_papers", "rejected_papers"],
+  "properties": {
+    "topic": { "type": "string", "minLength": 1 },
+    "accepted_papers": {
+      "type": "array",
+      "items": { "$ref": "paper.schema.json" }
+    },
+    "maybe_papers": {
+      "type": "array",
+      "description": "Papers under review — decision not yet finalized.",
+      "items": { "$ref": "paper.schema.json" },
+      "default": []
+    },
+    "rejected_papers": {
+      "type": "array",
+      "items": { "$ref": "paper.schema.json" }
+    },
+    "useful_keywords": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "authors_to_watch": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "open_questions": { "type": "array", "items": { "type": "string" }, "default": [] }
+  },
+  "additionalProperties": true
+}
+

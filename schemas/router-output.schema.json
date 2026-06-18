@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "router-output.schema.json",
+  "title": "RouterOutput",
+  "type": "object",
+  "required": ["intent", "tiers_used", "pipeline_executed"],
+  "properties": {
+    "intent": { "type": "string", "minLength": 1 },
+    "tiers_used": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "pipeline_executed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["skill", "status"],
+        "properties": {
+          "skill": {
+            "type": "string",
+            "enum": [
+              "thesis-consensus-search",
+              "thesis-scispace-explain",
+              "thesis-scite-validate",
+              "thesis-researchrabbit-expand",
+              "thesis-jenni-draft",
+              "thesis-openalex-search",
+              "thesis-crossref-validate",
+              "thesis-openalex-expand"
+            ]
+          },
+          "status": { "type": "string" },
+          "papers_found": { "type": ["integer", "null"], "minimum": 0 },
+          "papers_validated": { "type": ["integer", "null"], "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "handoff_fields": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "papers_accepted": { "type": ["integer", "null"], "minimum": 0 },
+    "papers_maybe": { "type": ["integer", "null"], "minimum": 0 },
+    "papers_rejected": { "type": ["integer", "null"], "minimum": 0 },
+    "gaps": { "type": "array", "items": { "type": "string" }, "default": [] }
+  },
+  "additionalProperties": false
+}

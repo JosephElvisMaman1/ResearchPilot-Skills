@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thesis Jenni Draft"
+  short_description: "Draft thesis sections with Jenni"
+  default_prompt: "Turn these evidence notes into a thesis draft section."
