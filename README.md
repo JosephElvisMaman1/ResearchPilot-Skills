@@ -2,10 +2,11 @@
 
 > 9 AI agent skills that navigate academic research — from evidence search to citation validation to structured drafts.
 
-[![Status](https://img.shields.io/badge/status-mvp-111827)](https://github.com)
+[![CI](https://github.com/JosephElvisMaman1/ResearchPilot_Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephElvisMaman1/ResearchPilot_Skills/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3b82f6)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-10b981)](LICENSE)
 [![No subscriptions required](https://img.shields.io/badge/tier%201-no%20subscriptions-0f766e)](docs/free-tools.md)
+[![Skills](https://img.shields.io/badge/skills-9-8b5cf6)](skills/)
 
 ResearchPilot is a suite of 9 agent skills that turn academic research platforms into structured, reproducible workflows. Evidence cards flow from search to citation validation to literature expansion to structured notes — with a shared paper schema across every step.
 
