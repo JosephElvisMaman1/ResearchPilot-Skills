@@ -1,4 +1,4 @@
 interface:
-  display_name: "Thesis Consensus Search"
-  short_description: "Search Consensus for thesis evidence"
+  display_name: "ResearchPilot — Consensus Search"
+  short_description: "Search Consensus for evidence with AI synthesis (Tier 3-4)"
   default_prompt: "Search Consensus for evidence about this thesis question."

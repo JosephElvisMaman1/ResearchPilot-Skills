@@ -1,4 +1,4 @@
 interface:
-  display_name: "Thesis OpenAlex Search"
-  short_description: "Free evidence search via OpenAlex API — no browser, no account"
-  default_prompt: "Search OpenAlex for peer-reviewed evidence about this thesis question."
+  display_name: "ResearchPilot — OpenAlex Search"
+  short_description: "Free evidence search via OpenAlex API — no browser, no account (Tier 1)"
+  default_prompt: "Search OpenAlex for peer-reviewed evidence about this research question."

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Thesis ResearchRabbit Expand"
-  short_description: "Expand literature maps with ResearchRabbit"
-  default_prompt: "Expand these seed papers into related literature."
+  display_name: "ResearchPilot — ResearchRabbit Expand"
+  short_description: "Visual literature map via ResearchRabbit (Tier 3-4, login required)"
+  default_prompt: "Expand these seed papers into related work using ResearchRabbit."

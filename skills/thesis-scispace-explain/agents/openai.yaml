@@ -1,4 +1,4 @@
 interface:
-  display_name: "Thesis SciSpace Explain"
-  short_description: "Explain papers with SciSpace"
-  default_prompt: "Explain this paper for my thesis."
+  display_name: "ResearchPilot — SciSpace Explain"
+  short_description: "AI-guided paper explanation via SciSpace (Tier 3-4, login required)"
+  default_prompt: "Explain this paper for thesis use via SciSpace."
