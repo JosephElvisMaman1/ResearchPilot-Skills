@@ -2,7 +2,7 @@
 
 > 9 AI agent skills that navigate academic research — from evidence search to citation validation to structured drafts.
 
-[![CI](https://github.com/JosephElvisMaman1/ResearchPilot_Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephElvisMaman1/ResearchPilot_Skills/actions/workflows/ci.yml)
+[![CI](https://github.com/JosephElvisMaman1/ResearchPilot-Skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephElvisMaman1/ResearchPilot-Skills/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3b82f6)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-10b981)](LICENSE)
 [![No subscriptions required](https://img.shields.io/badge/tier%201-no%20subscriptions-0f766e)](docs/free-tools.md)
@@ -99,8 +99,8 @@ These use the unique features of each academic platform. Each skill falls back t
 ### Tier 1 — Works immediately (no setup)
 
 ```bash
-git clone https://github.com/OWNER/REPO.git
-cd REPO
+git clone https://github.com/JosephElvisMaman1/ResearchPilot-Skills.git
+cd ResearchPilot-Skills
 python scripts/api/openalex_search.py "your thesis question" --per-page 10
 ```
 
@@ -118,7 +118,7 @@ python scripts/browser/scite_public.py "10.xxxx/xxxxx" --headed
 Install the skills and use them directly in your Claude Code session:
 
 ```text
-Install this skill: https://github.com/OWNER/REPO/tree/main/skills/thesis-openalex-search
+Install this skill: https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-openalex-search
 ```
 
 ### Tier 4 — BrowserAct (optional)
@@ -129,32 +129,32 @@ See [BrowserAct setup](docs/setup-browseract.md) for persistent browser profiles
 
 ## Install All Skills
 
-Replace `OWNER/REPO` with the published repository path:
+Install every skill in one pass using the skill installer:
 
 ```bash
 # Tier 1 — free API skills
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-openalex-search
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-openalex-search
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-crossref-validate
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-crossref-validate
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-openalex-expand
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-openalex-expand
 
 # Platform skills
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-consensus-search
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-consensus-search
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-scite-validate
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-scite-validate
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-researchrabbit-expand
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-researchrabbit-expand
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-scispace-explain
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-scispace-explain
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-jenni-draft
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-jenni-draft
 
 # Orchestrator
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/OWNER/REPO/tree/main/skills/thesis-research-router
+  --url https://github.com/JosephElvisMaman1/ResearchPilot-Skills/tree/main/skills/thesis-research-router
 ```
 
 ---
