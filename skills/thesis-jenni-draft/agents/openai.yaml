@@ -1,4 +1,4 @@
 interface:
-  display_name: "Thesis Jenni Draft"
-  short_description: "Draft thesis sections with Jenni"
-  default_prompt: "Turn these evidence notes into a thesis draft section."
+  display_name: "ResearchPilot — Jenni Draft"
+  short_description: "Academic prose drafting from evidence cards via Jenni AI (Tier 3-4)"
+  default_prompt: "Draft this thesis section from accepted evidence cards using Jenni."

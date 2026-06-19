@@ -1,4 +1,4 @@
 interface:
-  display_name: "Thesis CrossRef Validate"
-  short_description: "Free citation metadata and risk check via CrossRef API — no browser, no account"
+  display_name: "ResearchPilot — CrossRef Validate"
+  short_description: "Free citation count and retraction check via CrossRef API (Tier 1)"
   default_prompt: "Validate this paper's citation count and metadata using CrossRef."

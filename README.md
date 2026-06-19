@@ -1,15 +1,15 @@
-# Thesis Research Skill Suite
+# ResearchPilot
 
-> Reusable AI agent skills for academic research — works in Claude Code, Codex, and Gemini CLI.
+> 9 AI agent skills that navigate academic research — from evidence search to citation validation to structured drafts.
 
 [![Status](https://img.shields.io/badge/status-mvp-111827)](https://github.com)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3b82f6)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-10b981)](LICENSE)
 [![No subscriptions required](https://img.shields.io/badge/tier%201-no%20subscriptions-0f766e)](docs/free-tools.md)
 
-A suite of 9 agent skills that turn academic research platforms into structured, reproducible workflows. Evidence cards flow from search to citation validation to literature expansion to structured notes — with a shared paper schema across every step.
+ResearchPilot is a suite of 9 agent skills that turn academic research platforms into structured, reproducible workflows. Evidence cards flow from search to citation validation to literature expansion to structured notes — with a shared paper schema across every step.
 
-Built for thesis research. Designed for any AI agent that can call an HTTP endpoint or run a Python script.
+Works in Claude Code, Codex, and Gemini CLI. No subscriptions required for Tier 1 skills.
 
 ---
 
