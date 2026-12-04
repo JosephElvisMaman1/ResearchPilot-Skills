@@ -16,4 +16,16 @@ jobs:
           python-version: "3.12"
       - name: Validate repository
         run: python scripts/validate_repo.py
-
+      - name: Check skill prompt coverage
+        run: python scripts/test_skill_prompts.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test CLI utilities
+        run: |
+          python scripts/dedupe_by_doi.py examples/sample-output.json > /dev/null
+          python scripts/export_markdown.py examples/sample-output.json > /dev/null
+          python scripts/export_bibtex.py examples/sample-output.json > /dev/null
+      - name: Smoke test ResearchPilot CLI and MCP server
+        run: |
+          python -m researchpilot --help > /dev/null
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | python -m researchpilot.mcp_server | python -c 'import sys, json; lines = [json.loads(line) for line in sys.stdin if line.strip()]; assert len(lines) == 2 and "capabilities" in lines[0]["result"] and len(lines[1]["result"]["tools"]) == 7'
