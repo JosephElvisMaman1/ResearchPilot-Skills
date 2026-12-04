@@ -310,6 +310,40 @@ class TestServeStdio(unittest.TestCase):
         self.assertEqual(lines[1]["result"]["protocolVersion"], mcp_server.PROTOCOL_VERSION)
         self.assertEqual(lines[2], {"jsonrpc": "2.0", "id": 2, "result": {}})
 
+    def test_serve_stdio_encodes_unicode_safely_as_ascii_json(self) -> None:
+        with patch.object(
+            mcp_server,
+            "federated_search",
+            return_value={
+                "query": "rag",
+                "total_results": 1,
+                "papers": [{"title": "Hallucination — α/β & 中文评测"}],
+                "gaps": [],
+            },
+        ):
+            stdin_text = (
+                json.dumps(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 9,
+                        "method": "tools/call",
+                        "params": {"name": "research_search", "arguments": {"query": "rag"}},
+                    }
+                )
+                + "\n"
+            )
+            in_stream = io.StringIO(stdin_text)
+            out_stream = io.StringIO()
+            mcp_server.serve_stdio(stdin=in_stream, stdout=out_stream)
+
+        raw_line = out_stream.getvalue().strip()
+        # Wire frame is pure ASCII (safe on Windows cp1252 pipes) while preserving Unicode on decode
+        self.assertTrue(raw_line.isascii())
+        decoded = json.loads(raw_line)
+        self.assertEqual(decoded["id"], 9)
+        payload = json.loads(decoded["result"]["content"][0]["text"])
+        self.assertEqual(payload["papers"][0]["title"], "Hallucination — α/β & 中文评测")
+
 
 if __name__ == "__main__":
     unittest.main()

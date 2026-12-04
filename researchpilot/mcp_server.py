@@ -662,10 +662,26 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
     return _error_response(req_id, -32601, f"Method not found: {method}")
 
 
+def _write_jsonrpc(out_stream: TextIO, payload: dict[str, Any]) -> None:
+    out_stream.write(json.dumps(payload, separators=(",", ":"), ensure_ascii=True) + "\n")
+    out_stream.flush()
+
+
 def serve_stdio(stdin: TextIO | None = None, stdout: TextIO | None = None) -> None:
     """Run the MCP JSON-RPC 2.0 server over newline-delimited stdio."""
     in_stream = stdin if stdin is not None else sys.stdin
     out_stream = stdout if stdout is not None else sys.stdout
+
+    if stdin is None and hasattr(in_stream, "reconfigure"):
+        try:
+            in_stream.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+        except Exception:
+            pass
+    if stdout is None and hasattr(out_stream, "reconfigure"):
+        try:
+            out_stream.reconfigure(encoding="utf-8", newline="\n")  # type: ignore[attr-defined]
+        except Exception:
+            pass
 
     for raw_line in in_stream:
         line = raw_line.strip()
@@ -675,17 +691,12 @@ def serve_stdio(stdin: TextIO | None = None, stdout: TextIO | None = None) -> No
             payload = json.loads(line)
         except json.JSONDecodeError as exc:
             print(f"JSON parse error on stdin: {exc}", file=sys.stderr)
-            err = _error_response(None, -32700, f"Parse error: {exc}")
-            out_stream.write(json.dumps(err, separators=(",", ":"), ensure_ascii=False) + "\n")
-            out_stream.flush()
+            _write_jsonrpc(out_stream, _error_response(None, -32700, f"Parse error: {exc}"))
             continue
 
         response = handle_request(payload)
         if response is not None:
-            out_stream.write(
-                json.dumps(response, separators=(",", ":"), ensure_ascii=False) + "\n"
-            )
-            out_stream.flush()
+            _write_jsonrpc(out_stream, response)
 
 
 def main() -> None:
