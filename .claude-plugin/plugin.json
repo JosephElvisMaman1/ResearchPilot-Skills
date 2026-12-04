@@ -1,0 +1,12 @@
+{
+  "name": "researchpilot",
+  "version": "2.0.0",
+  "description": "Academic research toolkit, Thesis Memory manager, draft citation auditor, MCP server, and methodological research skills.",
+  "author": {
+    "name": "JosephElvisMaman1"
+  },
+  "repository": "https://github.com/JosephElvisMaman1/ResearchPilot-Skills",
+  "license": "MIT",
+  "skills": "./plugin/skills",
+  "mcpServers": "./.mcp.json"
+}
