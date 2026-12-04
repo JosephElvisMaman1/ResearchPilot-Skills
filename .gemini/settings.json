@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "researchpilot": {
+      "command": "python3",
+      "args": ["-m", "researchpilot.mcp_server"]
+    }
+  }
+}
