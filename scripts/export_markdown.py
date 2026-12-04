@@ -7,9 +7,10 @@ from pathlib import Path
 
 def main() -> None:
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: python scripts/export_markdown.py <evidence-card.json>")
+        raise SystemExit("Usage: python scripts/export_markdown.py <evidence-card.json | ->")
 
-    data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    raw = sys.stdin.read() if sys.argv[1] == "-" else Path(sys.argv[1]).read_text(encoding="utf-8")
+    data = json.loads(raw)
     print(f"# Evidence Notes\n\nQuery: {data.get('query', '')}\n")
     if data.get("summary"):
         print(f"Summary: {data['summary']}\n")

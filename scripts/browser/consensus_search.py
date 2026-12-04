@@ -60,19 +60,17 @@ def search_consensus(query: str, headed: bool, max_results: int) -> dict:
             page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(3000)
 
-            content = page.content()
-
-            # Detect blocking
-            if any(phrase in content.lower() for phrase in ["sign in", "sign up", "captcha", "challenge"]):
-                print(
-                    "Warning: Consensus is showing a login/CAPTCHA challenge. "
-                    "Run with --headed to complete it manually.",
-                    file=sys.stderr,
-                )
+            body_text = page.inner_text("body")
 
             # Extract paper cards from DOM
             # Consensus renders paper titles in anchor tags inside result cards
             cards = page.query_selector_all("[data-testid='paper-card'], .paper-card, article")
+            if not cards and any(phrase in body_text.lower() for phrase in ["captcha", "challenge", "verify you are human"]):
+                print(
+                    "Warning: Consensus is showing a CAPTCHA/challenge. "
+                    "Run with --headed to complete it manually.",
+                    file=sys.stderr,
+                )
             if not cards:
                 # Fallback: try to extract from text if DOM selectors changed
                 cards = page.query_selector_all("h3, h4")
