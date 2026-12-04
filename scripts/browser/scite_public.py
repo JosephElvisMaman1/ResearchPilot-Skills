@@ -73,9 +73,9 @@ def query_scite(query: str, headed: bool) -> dict:
         try:
             page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(3000)
-            content = page.content()
+            body_text = page.inner_text("body")
 
-            if "start free trial" in content.lower() or "sign in" in content.lower():
+            if "start free trial" in body_text.lower() or "sign in" in body_text.lower():
                 result["paper"]["notes"] = (
                     "Scite paywall or login required for full citation counts. "
                     "Use thesis-crossref-validate for free citation data."
@@ -87,9 +87,9 @@ def query_scite(query: str, headed: bool) -> dict:
                 )
             else:
                 # Try to extract visible citation counts from page text
-                supporting_match = re.search(r"(\d+)\s+supporting", content, re.IGNORECASE)
-                contrasting_match = re.search(r"(\d+)\s+contrasting", content, re.IGNORECASE)
-                mentioning_match = re.search(r"(\d+)\s+mentioning", content, re.IGNORECASE)
+                supporting_match = re.search(r"(\d+)\s+supporting", body_text, re.IGNORECASE)
+                contrasting_match = re.search(r"(\d+)\s+contrasting", body_text, re.IGNORECASE)
+                mentioning_match = re.search(r"(\d+)\s+mentioning", body_text, re.IGNORECASE)
 
                 if any([supporting_match, contrasting_match, mentioning_match]):
                     result["paper"]["citation_status"]["counts_available"] = True

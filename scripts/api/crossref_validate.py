@@ -15,134 +15,89 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import urllib.parse
-import urllib.request
+from pathlib import Path
 from typing import Any
+
+_ROOT = Path(__file__).resolve().parents[2]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from researchpilot.common import default_email, fetch_json as _default_fetch_json
+from researchpilot.sources import crossref as _crossref
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+CROSSREF_BASE = _crossref.CROSSREF_BASE
+S2_BASE = _crossref.S2_BASE
+fetch_json = _default_fetch_json
+assign_risk = _crossref.assign_risk
 
-CROSSREF_BASE = "https://api.crossref.org/works"
-S2_BASE = "https://api.semanticscholar.org/graph/v1/paper"
 
-
-def fetch_json(url: str, headers: dict[str, str] | None = None) -> dict[str, Any]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "thesis-research-skills/1.0",
-            **(headers or {}),
-        },
+def validate_doi(
+    raw_doi: str,
+    email: str | None = None,
+    semantic: bool = False,
+    use_cache: bool = True,
+) -> dict[str, Any]:
+    fetcher = fetch_json if fetch_json is not _default_fetch_json else None
+    return _crossref.validate_doi(
+        raw_doi,
+        email=email,
+        semantic=semantic,
+        use_cache=use_cache,
+        fetcher=fetcher,
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
 
 
-def assign_risk(citation_count: int | None, retracted: bool,
-                influential: int | None, year: int | None) -> str:
-    if retracted:
-        return "high"
-    if citation_count is None:
-        return "unknown"
-    import datetime
-    current_year = datetime.date.today().year
-    age = current_year - (year or current_year)
-    if citation_count == 0 and age > 3:
-        return "high"
-    if citation_count == 0 and age <= 2:
-        return "unknown"
-    if influential is not None and influential >= 5:
-        return "low"
-    if citation_count >= 20:
-        return "low"
-    if citation_count >= 5:
-        return "moderate"
-    return "moderate"
+def enrich_papers_json(
+    data: dict[str, Any],
+    email: str | None = None,
+    semantic: bool = False,
+    use_cache: bool = True,
+) -> dict[str, Any]:
+    fetcher = fetch_json if fetch_json is not _default_fetch_json else None
+    return _crossref.enrich_papers_json(
+        data,
+        email=email,
+        semantic=semantic,
+        use_cache=use_cache,
+        fetcher=fetcher,
+    )
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate paper via CrossRef.")
-    parser.add_argument("doi", help="DOI (e.g. 10.1016/j.ijheh.2020.113629)")
-    parser.add_argument("--email", default=None)
+    parser = argparse.ArgumentParser(description="Validate paper(s) via CrossRef.")
+    parser.add_argument("doi", nargs="?", help="DOI (e.g. 10.1016/j.ijheh.2020.113629)")
+    parser.add_argument("--from-json", dest="from_json", default=None, help="Enrich papers in an evidence-card JSON file (or '-' for stdin)")
+    parser.add_argument("--email", default=None, help="Polite pool email (or set RESEARCHPILOT_EMAIL)")
     parser.add_argument("--semantic", action="store_true", help="Also query Semantic Scholar")
+    parser.add_argument("--no-cache", action="store_true", help="Bypass local disk cache")
     args = parser.parse_args()
 
-    doi = args.doi.strip().lstrip("https://doi.org/")
-    cr_url = f"{CROSSREF_BASE}/{urllib.parse.quote(doi, safe='')}"
-    if args.email:
-        cr_url += f"?mailto={urllib.parse.quote(args.email)}"
+    email = default_email(args.email)
+    use_cache = not args.no_cache
+
+    if args.from_json:
+        raw = sys.stdin.read() if args.from_json == "-" else Path(args.from_json).read_text(encoding="utf-8")
+        data = json.loads(raw)
+        enriched = enrich_papers_json(data, email=email, semantic=args.semantic, use_cache=use_cache)
+        print(json.dumps(enriched, ensure_ascii=False, indent=2))
+        return
+
+    if not args.doi:
+        parser.error("Provide a DOI or --from-json <path | ->")
 
     try:
-        cr_data = fetch_json(cr_url)
+        output = validate_doi(args.doi, email=email, semantic=args.semantic, use_cache=use_cache)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     except Exception as exc:
         raise SystemExit(f"CrossRef API error: {exc}") from exc
-
-    msg = cr_data.get("message", {})
-    authors = [
-        " ".join(filter(None, [a.get("given"), a.get("family")]))
-        for a in msg.get("author", [])
-    ]
-    issued = msg.get("issued", {}).get("date-parts", [[None]])[0]
-    year = issued[0] if issued else None
-    citation_count = msg.get("is-referenced-by-count")
-    retracted = any(
-        u.get("update-type") == "retraction"
-        for u in msg.get("update-to", [])
-    )
-    journal = (msg.get("container-title") or [""])[0] or None
-    publisher = msg.get("publisher")
-    license_url = ((msg.get("license") or [{}])[0].get("URL")) if msg.get("license") else None
-
-    influential = None
-    if args.semantic:
-        try:
-            s2_url = f"{S2_BASE}/DOI:{urllib.parse.quote(doi, safe='')}"
-            s2_url += "?fields=influentialCitationCount"
-            s2_data = fetch_json(s2_url)
-            influential = s2_data.get("influentialCitationCount")
-        except Exception:
-            pass  # Semantic Scholar is optional
-
-    risk = assign_risk(citation_count, retracted, influential, year)
-
-    output = {
-        "platform": "CrossRef",
-        "paper": {
-            "title": msg.get("title", [""])[0] or "",
-            "authors": authors,
-            "year": year,
-            "doi": doi,
-            "url": f"https://doi.org/{doi}",
-            "citation_status": {
-                "counts_available": citation_count is not None,
-                "supporting": None,
-                "contrasting": None,
-                "mentioning": citation_count,
-            },
-            "decision": "reject" if retracted else "maybe",
-            "notes": "retracted — do not cite" if retracted else "",
-        },
-        "crossref_metadata": {
-            "publisher": publisher,
-            "journal": journal,
-            "license": license_url,
-            "retracted": retracted,
-            "influential_citations": influential,
-        },
-        "citation_context": {
-            "risk_level": risk,
-            "recommended_use": (
-                "do not cite — retracted" if retracted
-                else "cite as background" if risk == "low"
-                else "verify before citing"
-            ),
-            "note": "CrossRef counts total citations only. Use thesis-scite-validate for supporting vs contrasting breakdown.",
-        },
-    }
 
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
     main()
+
