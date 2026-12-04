@@ -21,6 +21,12 @@ Works out of the box with **Python 3.9+ stdlib** (no `pip install` required) acr
 
 ## See It in Action
 
+### Live Session in Antigravity IDE (`literature-review` + `citation-audit` on Live arXiv & CrossRef APIs)
+
+<p align="center">
+  <img src="assets/demo-antigravity-live.png" alt="Live Antigravity IDE session running ResearchPilot v2 literature-review and citation-audit skills against live arXiv and CrossRef APIs" width="100%" />
+</p>
+
 ### End-to-End CLI: Thesis Memory, PRISMA-Lite Evidence Matrix & Anti-Hallucination Draft Audit
 
 <p align="center">
